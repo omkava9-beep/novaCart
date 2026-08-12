@@ -26,6 +26,7 @@ export async function getProductsData(){
     return products;
 }
 
+
 export async function ProductList({data } : {data : ProducttType[]}){
 
 

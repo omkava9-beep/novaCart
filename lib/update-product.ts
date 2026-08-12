@@ -1,7 +1,7 @@
 'use server'
 import Product from "@/models/Product";
 import connectDb from "./db";
-import { revalidatePath } from "next/cache";
+import { revalidatePath, revalidateTag } from "next/cache";
 import { requireRole } from "./Auth";
 import { redirect } from "next/navigation";
 import { EditFormData } from "@/components/edit-form";
@@ -43,7 +43,7 @@ export async function updateProduct(id : string , data  :FormData){
         }
     }
     revalidatePath('/products');
-    revalidatePath('/');
+    revalidateTag(`product-${id}`, 'max')
     return { success : true ,
         message : 'Mongoose document updated cleanly!'
     }

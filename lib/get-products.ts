@@ -25,7 +25,7 @@ export const getPublishedProducts = unstable_cache(
     //             _id : String(prod.category._id)
     //         } : null
     //     } 
-    // });
+    // });       
 
     const data : producttype[] = await Product.find({}).populate('category').lean();
     return JSON.parse(JSON.stringify(data));

@@ -1,22 +1,42 @@
 import Image from "next/image";
 import { getProductsData, type Product } from "../page";
 import { Suspense } from "react";
+import { ProducttType } from "../../page";
+import { getPublishedProducts } from "@/lib/get-products";
+import { Metadata } from "next";
 
-// export async function generateStaticParams() {
-//     const data: Product[] = await getProductsData();
-//     console.log('it just run');
-//     return data.map((item) => {
-//         return {
-//             id: item._id
-//         };
-//     });
-// }
 
+export async function generateStaticParams() {
+
+    const resp :ProducttType[] = await getPublishedProducts();
+
+    console.log('it just run');
+    return resp.map((item) => {
+        return {
+            id: item._id
+        };
+    });
+}
+export async function generateMetadata({params} : {params : Promise<{id : string}>}) : Promise<Metadata>{
+
+    const id = (await params).id;
+    const resp = await fetch(`http://localhost:3000/api/products/${id}`,{
+        next: {
+            tags:[`product-${id}`]
+        }
+    });
+    const data:Product = await resp.json();
+    
+    return {
+        title : data.name,
+        description : data.description
+    }
+}
 export default async function Page({ params }: { params: Promise<{ id: string }> }) {
     const { id } = await params;
     const resp = await fetch(`http://localhost:3000/api/products/${id}`,{
         next: {
-            revalidate : 60
+            tags:[`product-${id}`]
         }
     });
     const prod: Product = await resp.json();

@@ -8,6 +8,7 @@ import { Suspense } from "react";
 import { cookies } from "next/headers";
 import { CartContextProvider } from "@/context/CartContext";
 import { Toaster } from "sonner";
+import { url } from "inspector";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -30,6 +31,13 @@ export const metadata : Metadata = {
     description: 'Welcome to my website , find the best products here',
     url:'https://localhost:3000',
     siteName: 'My Website',
+    images:[
+      {
+         url: "https://www.photopea.com/img/table.webp",
+    width: 1200,
+    height: 630
+      }
+    ],
     locale:'en_US',
     type:'website',
   }
